@@ -4,6 +4,7 @@
   home.file.".local/share/icons/hicolor/scalable/apps/notion.svg".source = ../icons/notion.svg;
   home.file.".local/share/icons/hicolor/scalable/apps/spotify.svg".source = ../icons/spotify.svg;
   home.file.".local/share/icons/hicolor/256x256/apps/learnharness.png".source = ../icons/learnharness.png;
+  home.file.".local/share/icons/hicolor/512x512/apps/quest.png".source = ../icons/quest.png;
 
   xdg.desktopEntries = {
     # Deine bestehenden Web-Apps (bleiben unverändert)
@@ -24,6 +25,15 @@
       icon = "learnharness";
       comment = "An agent harness for learning: adaptive teaching, practice, and a persistent knowledge graph";
       categories = [ "Education" ];
+      terminal = false;
+    };
+
+    quest = {
+      name = "Quest";
+      exec = "quest %U";
+      icon = "quest";
+      comment = "A quest-hour accountability tool";
+      categories = [ "Office" ];
       terminal = false;
     };
 

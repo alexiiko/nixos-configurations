@@ -31,6 +31,7 @@
     ./tools/helium.nix
     ./tools/zapfast.nix
     ./tools/learnharness.nix
+    ./tools/quest.nix
     ./tools/spotifast.nix
     ./tools/soloist.nix
     ./tools/marker.nix
