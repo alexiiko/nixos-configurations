@@ -1,5 +1,7 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
+import Quickshell.Hyprland
 import Quickshell.Wayland
 import "../../theme"
 import "../../widgets"
@@ -17,7 +19,7 @@ PanelWindow {
     anchors { bottom: true; left: true }
     margins.left: 60                          // sidebar width + gap
     implicitWidth: pills.implicitWidth + 2 * pad
-    implicitHeight: 28 + 2 * pad
+    implicitHeight: col.implicitHeight + 2 * pad
     exclusiveZone: 0
     aboveWindows: true
     WlrLayershell.layer: WlrLayer.Overlay   // above fullscreen windows too
@@ -52,6 +54,55 @@ PanelWindow {
         topRightRadius: 22
 
         HoverHandler { id: surfaceHover; onPointChanged: guard.moved() }
-        Workspaces { id: pills; anchors.centerIn: parent; anchors.verticalCenterOffset: -0.5 }
+        Column {
+            id: col
+            anchors.centerIn: parent
+            anchors.verticalCenterOffset: -0.5
+            spacing: 6
+
+            // Magic (scratch) workspace, through special-stack.sh like SUPER+S,
+            // so other special workspaces underneath survive.
+            Rectangle {
+                id: magic
+                property bool shown: false
+                readonly property bool hovered: magicMouse.containsMouse
+                width: pills.implicitWidth
+                height: 28
+                radius: 8
+                color: shown ? Theme.c.onyx : hovered ? Theme.c.sand : Theme.c.linen
+                border.width: shown ? 0 : 1
+                border.color: hovered ? Theme.c.cement : Theme.c.pebble
+                Behavior on color        { ColorAnimation { duration: 200 } }
+                Behavior on border.color { ColorAnimation { duration: 200 } }
+
+                Connections {
+                    target: Hyprland
+                    function onRawEvent(event) {
+                        if (event.name === "activespecial")
+                            magic.shown = event.data.startsWith("special:magic,");
+                    }
+                }
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "\udb83\ude4d"             // nf-md-layers_plus (U+F0E4D): "extra"
+                    color: magic.shown ? Theme.c.ivory : magic.hovered ? Theme.c.onyx : Theme.c.charcoal
+                    Behavior on color { ColorAnimation { duration: 200 } }
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSize + 2
+                }
+
+                Process { id: toggleMagic; command: ["/home/alex/Programming/nixos-config/home/desktop/hyprland/special-stack.sh", "magic"] }
+                MouseArea {
+                    id: magicMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: toggleMagic.running = true
+                }
+            }
+
+            Workspaces { id: pills }
+        }
     }
 }

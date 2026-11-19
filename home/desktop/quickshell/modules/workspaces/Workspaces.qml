@@ -6,6 +6,9 @@ import "../../widgets"
 
 // Existing workspaces, sorted by id, focused one filled. Mirrors waybar's
 // hyprland/workspaces: only workspaces that exist are shown, click focuses.
+// Right-click removes a workspace: Hyprland drops a workspace once it is
+// empty and unfocused, so its windows move to the neighbour (never closed)
+// and focus follows. The trailing + opens the next workspace after the last.
 // Monochrome: state is carried by fill and text weight, not colour.
 Row {
     id: root
@@ -14,6 +17,17 @@ Row {
     readonly property var sorted: [...Hyprland.workspaces.values]
         .filter(w => w.id > 0)               // drop special/scratch workspaces
         .sort((a, b) => a.id - b.id)
+
+    function remove(ws) {
+        const i = sorted.indexOf(ws);
+        const target = sorted[i - 1] ?? sorted[i + 1];
+        if (!target) return;                 // last one left: nothing to merge into
+        for (const t of Hyprland.toplevels.values.filter(t => t.workspace === ws)) {
+            const addr = t.address.startsWith("0x") ? t.address : `0x${t.address}`;
+            Hyprland.dispatch(`movetoworkspacesilent ${target.id},address:${addr}`);
+        }
+        if (ws.focused) target.activate();
+    }
 
     Repeater {
         model: root.sorted
@@ -63,9 +77,41 @@ Row {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: pill.modelData.activate()
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: (e) => e.button === Qt.RightButton ? root.remove(pill.modelData)
+                                                              : pill.modelData.activate()
             }
             Tooltip { target: pill; text: pill.title; hovered: pill.hovered; above: true }
+        }
+    }
+
+    Rectangle {
+        id: plus
+        readonly property bool hovered: plusMouse.containsMouse
+        width: 28
+        height: 28
+        radius: 8
+        color: hovered ? Theme.c.sand : Theme.c.linen
+        border.width: 1
+        border.color: hovered ? Theme.c.cement : Theme.c.pebble
+        Behavior on color        { ColorAnimation { duration: 200 } }
+        Behavior on border.color { ColorAnimation { duration: 200 } }
+
+        Text {
+            anchors.centerIn: parent
+            text: "+"
+            color: plus.hovered ? Theme.c.onyx : Theme.c.charcoal
+            Behavior on color { ColorAnimation { duration: 200 } }
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSize
+        }
+
+        MouseArea {
+            id: plusMouse
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: Hyprland.dispatch(`workspace ${(root.sorted[root.sorted.length - 1]?.id ?? 0) + 1}`)
         }
     }
 }
