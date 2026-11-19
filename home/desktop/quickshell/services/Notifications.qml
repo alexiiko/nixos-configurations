@@ -1,6 +1,7 @@
 pragma Singleton
 import QtQuick
 import Quickshell
+import Quickshell.Hyprland
 import Quickshell.Services.Notifications
 
 // The notification daemon. Quickshell owns org.freedesktop.Notifications
@@ -28,6 +29,15 @@ Singleton {
     function isWhatsapp(n) {
         const s = `${n.appName} ${n.desktopEntry} ${n.summary}`.toLowerCase();
         return s.includes("whatsapp") || s.includes("zapfast");
+    }
+    // Clear on every way the window is shown (sidebar button, SUPER+SHIFT+W,
+    // launch): all of them end in special:whatsapp becoming active.
+    Connections {
+        target: Hyprland
+        function onRawEvent(event) {
+            if (event.name === "activespecial" && event.data.startsWith("special:whatsapp,"))
+                root.clearWhatsapp();
+        }
     }
 
     // urgency -> ms on screen; critical stays until dismissed
