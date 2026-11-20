@@ -44,7 +44,6 @@
       SOUND_POWER_SAVE_ON_BAT = 1;
       SOUND_POWER_SAVE_CONTROLLER = "Y";
       USB_AUTOSUSPEND = 1;
-      USB_EXCLUDE_BTUSB = 1;      # autosuspend drops the headset (HFP/SCO) link mid-call
       RUNTIME_PM_ON_BAT = "auto";
       PCIE_ASPM_ON_BAT = "powersupersave";
     };
@@ -87,9 +86,6 @@
   services.udev.extraRules = ''
     ACTION=="add", SUBSYSTEM=="usb", ATTR{power/control}="auto"
     ACTION=="add", SUBSYSTEM=="pci", ATTR{power/control}="auto"
-    # Intel Bluetooth stays awake: suspended, the AirPods' call link (SCO) fails
-    # and PipeWire falls back from headset to A2DP mid-call
-    ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="8087", ATTR{idProduct}=="0033", ATTR{power/control}="on"
   '';
 
   boot.extraModprobeConfig = ''
@@ -275,11 +271,13 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true;
-    # AirPods in calls: the mSBC headset link drops after a few seconds on
-    # this Intel chip (SCO errors, mic and voice cut). CVSD holds; it sounds
-    # like a phone call, which is all the headset profile can do anyway.
-    wireplumber.extraConfig."51-bluez-no-msbc"."monitor.bluez.properties" = {
-      "bluez5.enable-msbc" = false;
+    # Bluetooth audio stays in A2DP (music quality); calls take the laptop
+    # mic. The headset profile (HFP, mSBC or CVSD) is unusable on this Intel
+    # chip: the SCO link corrupts within seconds ("corrupted SCO packet"),
+    # cutting mic and voice. Not fixed by keeping btusb awake or by turning
+    # off Wi-Fi power saving.
+    wireplumber.extraConfig."51-bluez-a2dp-only"."monitor.bluez.properties" = {
+      "bluez5.roles" = [ "a2dp_sink" "a2dp_source" ];
     };
   };
 
