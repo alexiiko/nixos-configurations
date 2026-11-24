@@ -8,10 +8,10 @@
 # `version` and the hash from the release asset. --no-sandbox is what
 # upstream's own desktop entry passes; Electron needs it on NixOS.
 let
-  version = "0.6.1";
+  version = "0.7.0";
   appimage = pkgs.fetchurl {
     url = "https://github.com/amosblomqvist/learnharness/releases/download/v${version}/LearnHarness-${version}-x86_64.AppImage";
-    hash = "sha256-uKAz63QhZ3iT2W5JiLMBU/3+T8bw3EVveUcWG7oEG5g=";
+    hash = "sha256-dyteBNOAy+inKnXb/yaa62pH9NRFJxGx2oBZqHIGdhM=";
   };
   learnharness = pkgs.writeShellScriptBin "learnharness" ''
     exec ${pkgs.appimage-run}/bin/appimage-run ${appimage} --no-sandbox "$@"
