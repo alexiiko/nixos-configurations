@@ -216,7 +216,7 @@
   ];
 
   # Old generations pile up with every rebuild (152 had accumulated, 175 GB
-  # of store). Weekly: drop generations older than 14 days and everything
+  # of store). Weekly: drop generations older than 7 days and everything
   # only they referenced. Identical files in the store are hard-linked.
   nix.gc = {
     automatic = true;
