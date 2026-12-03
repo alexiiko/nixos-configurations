@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   imports = [
@@ -229,8 +229,10 @@
   ################################################
   # Desktop Environment
   ################################################
-  programs.hyprland = {
+  programs.hyprland = let hypr = inputs.nixpkgs-hyprland.legacyPackages.${pkgs.stdenv.hostPlatform.system}; in {
     enable = true;
+    package = hypr.hyprland;                       # pinned, see flake.nix
+    portalPackage = hypr.xdg-desktop-portal-hyprland;
     withUWSM = true;
     xwayland.enable = true;
   };
@@ -249,10 +251,8 @@
 
   xdg.portal = {
     enable = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-hyprland
-      xdg-desktop-portal-gtk
-    ];
+    # the Hyprland portal comes from programs.hyprland.portalPackage (pinned)
+    extraPortals = with pkgs; [ xdg-desktop-portal-gtk ];
     config.common.default = [ "hyprland" "gtk" ];
   };
 
