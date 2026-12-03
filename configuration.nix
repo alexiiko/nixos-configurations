@@ -108,6 +108,8 @@
     allowedUDPPorts = [ 5353 ];
   };
 
+  networking.networkmanager.plugins = [ pkgs.networkmanager-openvpn ];
+
   ################################################
   # Localization
   ################################################
@@ -270,7 +272,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
     # Bluetooth audio stays in A2DP (music quality); calls take the laptop
     # mic. The headset profile (HFP, mSBC or CVSD) is unusable on this Intel
     # chip: the SCO link corrupts within seconds ("corrupted SCO packet"),
@@ -391,26 +392,6 @@
   # Screen locker. The module wires PAM; without it hyprlock cannot
   # authenticate and you would be locked out.
   programs.hyprlock.enable = true;
-
-  # Open WebUI as a background service: http://localhost:2020. Listens on
-  # localhost only, so it is not reachable from the network.
-  # Open WebUI as a background service: http://localhost:2020. Listens on
-  # localhost only, so it is not reachable from the network.
-  # ENABLE_USER_WEBHOOKS: notification targets in the web UI (chat.finished).
-  # ENABLE_LOCAL_WEB_FETCH: lets those webhooks hit 127.0.0.1 (the local
-  # notify bridge); safe here since the service is localhost-only.
-  # open-webui retired in favour of Claude Desktop. Kept configured but off;
-  # its dependency chain (ddgs/primp/chromadb) was also the only thing
-  # blocking `nix flake update`.
-  services.open-webui = {
-    enable = false;
-    host = "127.0.0.1";
-    port = 2020;
-    environment = {
-      ENABLE_USER_WEBHOOKS = "true";
-      ENABLE_LOCAL_WEB_FETCH = "true";
-    };
-  };
 
   # Daemon starts on first use via socket activation, not at boot.
   virtualisation.docker = {

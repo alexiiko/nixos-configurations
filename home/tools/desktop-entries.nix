@@ -55,15 +55,6 @@
       terminal = false;
     };
 
-    open-webui = {
-      name = "Open WebUI";
-      exec = "helium --app=http://localhost:2020/";
-      icon = "applications-internet";
-      comment = "Local Open WebUI";
-      categories = [ "Network" ];
-      terminal = false;
-    };
-
     # Runs through XWayland. Hyprland draws X apps at native resolution
     # (xwayland:force_zero_scaling), so the app scales itself 2x instead of
     # being stretched, which is what made it blurry.
