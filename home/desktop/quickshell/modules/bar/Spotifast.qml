@@ -33,7 +33,7 @@ Item {
         iconColor: root.running ? Theme.c.onyx : Theme.c.graphite
         tooltip: root.running ? "Spotify" : "Spotify: not running"
         onClicked: {
-            if (root.running) Hyprland.dispatch("togglespecialworkspace spotify");
+            if (root.running) Hyprland.dispatch('hl.dsp.workspace.toggle_special("spotify")');
             else launch.running = true;
         }
     }

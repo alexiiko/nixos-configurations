@@ -39,7 +39,7 @@ Item {
                : `WhatsApp: ${root.unread} unread`
         onClicked: {
             Notifications.clearWhatsapp();
-            if (root.running) Hyprland.dispatch("togglespecialworkspace whatsapp");
+            if (root.running) Hyprland.dispatch('hl.dsp.workspace.toggle_special("whatsapp")');
             else launch.running = true;
         }
     }

@@ -27,7 +27,7 @@ in
       before_sleep_cmd = "loginctl lock-session";
       # hyprsunset's schedule does not notice the time jump across a suspend;
       # a restart re-evaluates the current profile
-      after_sleep_cmd = "hyprctl dispatch dpms on; systemctl --user restart hyprsunset";
+      after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'; systemctl --user restart hyprsunset";
     };
   };
 

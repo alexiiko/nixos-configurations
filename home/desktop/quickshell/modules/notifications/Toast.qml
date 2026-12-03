@@ -96,7 +96,7 @@ Rectangle {
     function open() {
         if (root.whatsapp) {
             Notifications.clearWhatsapp();
-            Hyprland.dispatch("focuswindow class:^(chrome-web\\\\.whatsapp\\\\.com.*)$");
+            Hyprland.dispatch('hl.dsp.focus({ window = "class:^zapfast$" })');
         }
         const n = root.n;
         root.leave(() => {
@@ -176,7 +176,7 @@ Rectangle {
                     color: aH.containsMouse ? Theme.c.sand : Theme.c.linen
                     Text { id: aLabel; anchors.centerIn: parent; text: modelData.text; color: Theme.c.onyx; font.family: Theme.fontFamily; font.pixelSize: Theme.fontSize - 2 }
                     MouseArea { id: aH; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
-                        onClicked: { if (root.whatsapp) { Notifications.clearWhatsapp(); Hyprland.dispatch("focuswindow class:^(chrome-web\\\\.whatsapp\\\\.com.*)$"); } modelData.invoke(); } }
+                        onClicked: { if (root.whatsapp) { Notifications.clearWhatsapp(); Hyprland.dispatch('hl.dsp.focus({ window = "class:^zapfast$" })'); } modelData.invoke(); } }
                 }
             }
         }

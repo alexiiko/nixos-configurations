@@ -20,6 +20,6 @@ print(m["name"], m["scale"], m["transform"])
 # transform 2 = 180 degrees. Anything non-zero flips back to upright.
 if [ "$CUR" -eq 0 ]; then NEW=2; else NEW=0; fi
 
-hyprctl keyword monitor "$NAME,preferred,auto,$SCALE,transform,$NEW" >/dev/null
-hyprctl keyword "device[$STYLUS]:transform" "$NEW" >/dev/null
-hyprctl keyword "device[$TOUCH]:transform" "$NEW" >/dev/null
+hyprctl eval "hl.monitor({ output = \"$NAME\", mode = \"preferred\", position = \"auto\", scale = $SCALE, transform = $NEW })" >/dev/null
+hyprctl eval "hl.device({ name = \"$STYLUS\", transform = $NEW })" >/dev/null
+hyprctl eval "hl.device({ name = \"$TOUCH\", transform = $NEW })" >/dev/null

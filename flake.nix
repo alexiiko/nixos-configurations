@@ -6,9 +6,6 @@
   inputs = {
     # Core
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Hyprland pinned to 0.56.2: 0.57 removed the hyprlang (.conf) config this
-    # repo is written in. Drop once the config is ported to Lua.
-    nixpkgs-hyprland.url = "github:NixOS/nixpkgs/55bfb4d7437bd4e09ab7cba58a43bd68eb310044";
     # Home Manager
     home-manager = {
       url = "github:nix-community/home-manager";

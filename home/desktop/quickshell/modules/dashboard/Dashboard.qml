@@ -137,7 +137,7 @@ PanelWindow {
                         opacity: perfHover.hovered ? 1 : 0
                         Behavior on opacity { NumberAnimation { duration: 150 } }
                         // the notification waits for the new instance: it is the notification server
-                        onClicked: Quickshell.execDetached(["sh", "-c", "qs kill; sleep 0.5; hyprctl dispatch exec qs; sleep 3; notify-send -a Shell 'Shell restarted' 'Quickshell was reloaded'"])
+                        onClicked: Quickshell.execDetached(["sh", "-c", "qs kill; sleep 0.5; hyprctl dispatch \'hl.dsp.exec_cmd(\"qs\")\'; sleep 3; notify-send -a Shell 'Shell restarted' 'Quickshell was reloaded'"])
                     }
                 }
             }

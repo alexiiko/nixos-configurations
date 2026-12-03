@@ -24,7 +24,7 @@ Row {
         if (!target) return;                 // last one left: nothing to merge into
         for (const t of Hyprland.toplevels.values.filter(t => t.workspace === ws)) {
             const addr = t.address.startsWith("0x") ? t.address : `0x${t.address}`;
-            Hyprland.dispatch(`movetoworkspacesilent ${target.id},address:${addr}`);
+            Hyprland.dispatch(`hl.dsp.window.move({ workspace = ${target.id}, follow = false, window = "address:${addr}" })`);
         }
         if (ws.focused) target.activate();
     }
@@ -111,7 +111,7 @@ Row {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: Hyprland.dispatch(`workspace ${(root.sorted[root.sorted.length - 1]?.id ?? 0) + 1}`)
+            onClicked: Hyprland.dispatch(`hl.dsp.focus({ workspace = ${(root.sorted[root.sorted.length - 1]?.id ?? 0) + 1} })`)
         }
     }
 }

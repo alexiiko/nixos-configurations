@@ -16,15 +16,16 @@ current=$(hyprctl monitors -j | python3 -c \
 
 drop() { grep -vx "$1" "$stack" > "$stack.tmp" || true; mv "$stack.tmp" "$stack"; }   # grep exits 1 on empty
 top()  { tail -n1 "$stack"; }
+toggle() { hyprctl dispatch "hl.dsp.workspace.toggle_special(\"$1\")" >/dev/null; }
 
 if [ "$current" = "$name" ]; then
-  hyprctl dispatch togglespecialworkspace "$name"     # close it
+  toggle "$name"     # close it
   drop "$name"
   prev=$(top)
-  [ -n "$prev" ] && hyprctl dispatch togglespecialworkspace "$prev"
+  [ -n "$prev" ] && toggle "$prev"
 else
   # this one goes on top; anything below stays remembered
   drop "$name"
   echo "$name" >> "$stack"
-  hyprctl dispatch togglespecialworkspace "$name"
+  toggle "$name"
 fi

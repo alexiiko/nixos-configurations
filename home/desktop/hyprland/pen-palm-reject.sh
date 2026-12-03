@@ -12,7 +12,7 @@ STYLUS_NAME="WCOM0171:00 2D1F:020D Stylus"
 GRACE=0.5   # seconds to keep touch off after the pen leaves proximity
 
 touch_enabled() {
-  hyprctl keyword "device[$TOUCH_DEV]:enabled" "$1" >/dev/null 2>&1
+  hyprctl eval "hl.device({ name = \"$TOUCH_DEV\", enabled = $1 })" >/dev/null 2>&1
 }
 
 # Never leave the touchscreen disabled if this exits for any reason.

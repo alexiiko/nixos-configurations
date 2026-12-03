@@ -7,7 +7,9 @@
   # vision-board.jpg is an alternative, not wired to a mode.
   xdg.configFile."theme/wallpapers".source = ./wallpapers;
 
-  wayland.windowManager.hyprland.extraConfig = ''
-    exec-once = ${pkgs.swaybg}/bin/swaybg -i ~/.config/theme/wallpaper -m fill
+  wayland.windowManager.hyprland.extraLuaFiles.swaybg = ''
+    hl.on("hyprland.start", function()
+        hl.exec_cmd("${pkgs.swaybg}/bin/swaybg -i ~/.config/theme/wallpaper -m fill")
+    end)
   '';
 }
