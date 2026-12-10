@@ -1,12 +1,16 @@
 { pkgs, ... }:
 
-# Spotifast, a native Spotify client (Rust, upstream in the app's own
-# metadata). The AppImage lives in the repo (18 MB, under GitHub's 100 MB
-# file cap) so the app is reproducible from the flake; to update, replace
-# the file and rebuild.
 let
+  # Spotifast, a native Spotify client (Rust), same author as ZapFast and
+  # pinned the same way. To update: bump `version` and the hash from
+  # upstream's checksums.txt.
+  version = "0.18.0";
+  appimage = pkgs.fetchurl {
+    url = "https://github.com/crmne/spotifast/releases/download/v${version}/spotifast-${version}-x86_64.AppImage";
+    hash = "sha256-UH9rAbU0eqsDwRthc2VBReaRD+hiRDN+29JXEowCNKs=";
+  };
   spotifast = pkgs.writeShellScriptBin "spotifast" ''
-    exec ${pkgs.appimage-run}/bin/appimage-run ${./spotifast/spotifast-0.17.3-x86_64.AppImage} "$@"
+    exec ${pkgs.appimage-run}/bin/appimage-run ${appimage} "$@"
   '';
 in
 {
