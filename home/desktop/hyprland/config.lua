@@ -175,8 +175,9 @@ end
 bind("S", exec(scripts .. "special-stack.sh magic"))
 hl.bind("SHIFT + ALT + S", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
 hl.bind("SHIFT + ALT + A", hl.dsp.window.move({ workspace = 1 }))   -- pull a window back out of magic
--- Toggle WhatsApp; starts ZapFast first if it is not running.
-bind("SHIFT + W", exec(scripts .. "whatsapp.sh"))
+-- Toggle WhatsApp (ZapFast) / Life OS; starts the app first if it is not running.
+bind("SHIFT + W", exec(scripts .. "toggle-app.sh zapfast whatsapp"))
+bind("SHIFT + L", exec(scripts .. "toggle-app.sh life-os life-os"))
 bind("TAB",         hl.dsp.focus({ workspace = "e+1" }))
 bind("SHIFT + TAB", hl.dsp.focus({ workspace = "e-1" }))
 
@@ -236,10 +237,11 @@ hl.window_rule({
     no_focus = true,
 })
 
--- WhatsApp (ZapFast) and Spotifast live on their own special workspaces; the
--- sidebar and the keybind toggle them. `silent` so they do not steal focus.
+-- WhatsApp (ZapFast), Spotifast and Life OS live on their own special workspaces;
+-- the sidebar and the keybinds toggle them. `silent` so they do not steal focus.
 hl.window_rule({ name = "zapfast",   match = { class = "^zapfast$" },   workspace = "special:whatsapp silent" })
 hl.window_rule({ name = "spotifast", match = { class = "^spotifast$" }, workspace = "special:spotify silent" })
+hl.window_rule({ name = "life-os",   match = { class = "^life-os$" },   workspace = "special:life-os silent" })
 
 -- Layer surfaces need their own blur rule — decoration.blur only covers
 -- regular windows. This is what makes the quickshell panels frosted glass.

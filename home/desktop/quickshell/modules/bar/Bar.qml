@@ -128,6 +128,7 @@ PanelWindow {
 
             Spotifast { anchors.horizontalCenter: parent.horizontalCenter }
             WhatsApp { anchors.horizontalCenter: parent.horizontalCenter }
+            LifeOs { anchors.horizontalCenter: parent.horizontalCenter }
             CalendarButton { id: calBtn; anchors.horizontalCenter: parent.horizontalCenter; barWindow: root }
             Clock    { anchors.horizontalCenter: parent.horizontalCenter }
             Tray     { id: tray; x: 6; barWindow: root }

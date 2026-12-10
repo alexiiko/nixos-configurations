@@ -42,9 +42,9 @@ Item {
         anchors.centerIn: btn
         width: 20
         height: 20
-        sourceSize: Qt.size(40, 40)
+        sourceSize: Qt.size(40, 40)   // only scales down: the svg needs a large width/height or it blurs
         source: "data:image/svg+xml;utf8," + encodeURIComponent(
-            `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${root.path}" fill="${btn.iconColor.toString()}"/></svg>`)
+            `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="960" viewBox="0 0 24 24"><path d="${root.path}" fill="${btn.iconColor.toString()}"/></svg>`)
         smooth: true
         mipmap: true
     }
