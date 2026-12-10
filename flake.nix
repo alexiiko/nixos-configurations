@@ -26,6 +26,11 @@
       url = "github:aaddrick/claude-desktop-debian/v2.0.13+claude1.8555.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Life OS (own app, local repo: only committed changes are built)
+    life-os = {
+      url = "git+file:///home/alex/Programming/applications/life-dashboard";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   ################################################
   # Outputs

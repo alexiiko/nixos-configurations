@@ -70,6 +70,9 @@
     # Claude Code Flake
     inputs.claude-code-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
 
+    # Life OS
+    inputs.life-os.packages.${pkgs.stdenv.hostPlatform.system}.default
+
     opencode
 
     # Node.js

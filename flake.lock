@@ -102,6 +102,26 @@
         "type": "github"
       }
     },
+    "life-os": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796915173,
+        "narHash": "sha256-r7AuMEHXjJVCpjNUFuweDr5HVtOLwDfnavK0jAA0RXM=",
+        "ref": "refs/heads/master",
+        "rev": "0487114f66e1a2e7d64d66f6e23eef08b727fcca",
+        "revCount": 17,
+        "type": "git",
+        "url": "file:///home/alex/Programming/applications/life-dashboard"
+      },
+      "original": {
+        "type": "git",
+        "url": "file:///home/alex/Programming/applications/life-dashboard"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796087880,
@@ -160,6 +180,7 @@
         "claude-code-nix": "claude-code-nix",
         "claude-desktop": "claude-desktop",
         "home-manager": "home-manager",
+        "life-os": "life-os",
         "nixpkgs": "nixpkgs",
         "nixvim": "nixvim"
       }
