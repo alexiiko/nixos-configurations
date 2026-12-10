@@ -7,9 +7,19 @@
   # vision-board.jpg is an alternative, not wired to a mode.
   xdg.configFile."theme/wallpapers".source = ./wallpapers;
 
-  wayland.windowManager.hyprland.extraLuaFiles.swaybg = ''
-    hl.on("hyprland.start", function()
-        hl.exec_cmd("${pkgs.swaybg}/bin/swaybg -i ~/.config/theme/wallpaper -m fill")
-    end)
-  '';
+  # A service, not an exec from Hyprland or `theme`: theme-auto is a oneshot
+  # unit, and systemd kills whatever it spawned as soon as it finishes.
+  systemd.user.services.swaybg = {
+    Unit = {
+      Description = "Wallpaper";
+      PartOf = [ "graphical-session.target" ];
+      StartLimitIntervalSec = 0;   # quick theme toggling must not trip the limit
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+    Service = {
+      ExecStart = "${pkgs.swaybg}/bin/swaybg -i %h/.config/theme/wallpaper -m fill";
+      Restart = "on-failure";
+      RestartSec = 1;
+    };
+  };
 }
