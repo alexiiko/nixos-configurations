@@ -18,9 +18,15 @@ drop() { grep -vx "$1" "$stack" > "$stack.tmp" || true; mv "$stack.tmp" "$stack"
 top()  { tail -n1 "$stack"; }
 toggle() { hyprctl dispatch "hl.dsp.workspace.toggle_special(\"$1\")" >/dev/null; }
 
+# Special workspaces also open and close without this script (sidebar buttons,
+# switching workspace). If the top is not what is on screen, the stack is stale.
+[ "$(top)" = "$current" ] || printf '%s' "${current:+$current$'\n'}" > "$stack"
+
 if [ "$current" = "$name" ]; then
   toggle "$name"     # close it
   drop "$name"
+  # Life OS always closes to the plain workspaces, whatever was open before it
+  [ "$name" = life-os ] && : > "$stack"
   prev=$(top)
   [ -n "$prev" ] && toggle "$prev"
 else
