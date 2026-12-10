@@ -118,14 +118,19 @@
       startupNotify = true;
     };
 
-    claude-desktop = {
+    # Same id as the packaged entry, so this one replaces it. Native Wayland
+    # is opt-in, and Chromium does not pick the keyring by itself on Hyprland
+    # (without it the stored login cannot be decrypted).
+    "com.anthropic.Claude" = {
       name = "Claude";
-      exec = "claude-desktop --enable-features=UseOzonePlatform,WaylandWindowDecorations,WaylandFractionalScaleV1 --ozone-platform=wayland --enable-wayland-ime";
+      exec = "env CLAUDE_USE_WAYLAND=1 CLAUDE_PASSWORD_STORE=gnome-libsecret claude-desktop %U";
       icon = "claude-desktop";
       comment = "Claude Desktop by Anthropic";
       categories = [ "Network" "Office" ];
+      mimeType = [ "x-scheme-handler/claude" ];   # login callback
       terminal = false;
       startupNotify = true;
+      settings.StartupWMClass = "com.anthropic.Claude";
     };
   };
 }

@@ -82,7 +82,7 @@
       "x-scheme-handler/mailto" = "helium.desktop";
       "x-scheme-handler/notion" = "notion-app-enhanced.desktop";
       "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
-      "x-scheme-handler/claude" = "claude-desktop.desktop";
+      "x-scheme-handler/claude" = "com.anthropic.Claude.desktop";
       "x-scheme-handler/tolaria" = "tolaria-handler.desktop";
     };
   };

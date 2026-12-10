@@ -23,7 +23,7 @@
     };
     # Claude Desktop
     claude-desktop = {
-      url = "github:aaddrick/claude-desktop-debian/v2.0.13+claude1.8555.2";
+      url = "github:aaddrick/claude-desktop-debian/v3.3.23+claude18.57950.1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Life OS (own app, local repo: only committed changes are built)

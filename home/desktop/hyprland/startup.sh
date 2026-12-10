@@ -36,4 +36,4 @@ sleep 1.5
 # Workspace 5 - Claude Desktop
 # ============================================
 hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })'
-hyprctl dispatch 'hl.dsp.exec_cmd("/run/current-system/sw/bin/claude-desktop --enable-features=UseOzonePlatform,WaylandWindowDecorations,WaylandFractionalScaleV1 --ozone-platform=wayland --enable-wayland-ime")'
+"$(dirname "$(readlink -f "$0")")/launch-entry.sh" com.anthropic.Claude
