@@ -223,10 +223,10 @@ hl.bind("XF86PowerOff", exec("systemctl suspend"), { locked = true })
 -- single tap on the earbuds: instant toggle against Soloist — playerctl
 -- targets whichever MPRIS player is first, which is not what plays
 local soloistToggle = "sh -c 'soloist ctl now --json | grep -q status.:.playing && soloist ctl pause || soloist ctl play'"
-hl.bind("XF86AudioNext",  exec("playerctl next"),     { locked = true })
-hl.bind("XF86AudioPause", exec(soloistToggle),        { locked = true })
-hl.bind("XF86AudioPlay",  exec(soloistToggle),        { locked = true })
-hl.bind("XF86AudioPrev",  exec("playerctl previous"), { locked = true })
+hl.bind("XF86AudioNext",  exec("soloist ctl next"),            { locked = true })
+hl.bind("XF86AudioPause", exec(soloistToggle),                { locked = true })
+hl.bind("XF86AudioPlay",  exec(soloistToggle),                { locked = true })
+hl.bind("XF86AudioPrev",  exec(scripts .. "soloist-prev.sh"), { locked = true })
 
 --------------------------------
 ---- WINDOWS AND LAYERS ----

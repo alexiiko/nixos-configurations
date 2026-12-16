@@ -277,6 +277,9 @@
     # off Wi-Fi power saving.
     wireplumber.extraConfig."51-bluez-a2dp-only"."monitor.bluez.properties" = {
       "bluez5.roles" = [ "a2dp_sink" "a2dp_source" ];
+      # Without an AVRCP player on our side the AirPods send every tap gesture
+      # as play/pause; with one, double/triple tap arrive as next/previous.
+      "bluez5.dummy-avrcp-player" = true;
     };
   };
 
