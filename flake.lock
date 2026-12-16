@@ -109,11 +109,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796915173,
-        "narHash": "sha256-r7AuMEHXjJVCpjNUFuweDr5HVtOLwDfnavK0jAA0RXM=",
+        "lastModified": 1797003295,
+        "narHash": "sha256-SCcH4xf/n5EMEo9LjwiAf7sD4QmRPCTz7AM9UwlQb7w=",
         "ref": "refs/heads/master",
-        "rev": "0487114f66e1a2e7d64d66f6e23eef08b727fcca",
-        "revCount": 17,
+        "rev": "1ced28222dddc0d406d49af527659a5db33925f4",
+        "revCount": 22,
         "type": "git",
         "url": "file:///home/alex/Programming/applications/life-dashboard"
       },
