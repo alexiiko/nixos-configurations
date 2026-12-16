@@ -91,6 +91,10 @@ hl.config({
     -- and blurred; they handle their own scaling (see desktop-entries.nix)
     xwayland = { force_zero_scaling = true },
 
+    -- Do not switch the panel to HDR for fullscreen windows (browser video):
+    -- each switch is a full modeset, the screen goes black for seconds.
+    render = { cm_auto_hdr = 0 },
+
     misc = {
         force_default_wallpaper = 0,
         disable_hyprland_logo   = true,
